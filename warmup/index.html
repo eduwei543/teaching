@@ -1173,7 +1173,7 @@
             </span>
             <span class="brand-kicker">SLJS Tech Lab</span>
           </div>
-          <span class="class-tag" id="classPill">901 資訊科技</span>
+          <span class="class-tag" id="classPill">水林國中 資訊科技</span>
         </div>
 
         <div class="date-editorial" aria-live="polite">
@@ -1234,7 +1234,7 @@
             <div class="step-en"><span class="verb">Sign in</span> to Google.</div>
             <div class="step-zh">登入 Google 帳號</div>
           </div>
-          <span id="slashTipBadge" class="step-tip">
+          <span id="slashTipBadge" class="step-tip" hidden>
             <svg width="16" height="16"><use href="#ic-alert"/></svg>
             帳號尾端勿多複製 /
           </span>
@@ -1265,14 +1265,14 @@
           </div>
         </li>
 
-        <li id="step4Card" class="step-card is-today" data-step="4" tabindex="0" title="點擊可標記完成狀態">
+        <li id="step4Card" class="step-card is-today" data-step="4" tabindex="0" title="點擊可標記完成狀態" hidden>
           <span class="step-num">04</span>
           <span class="step-icon-box" aria-hidden="true">
-            <svg><use id="step4IconUse" href="#ic-palette"/></svg>
+            <svg><use id="step4IconUse" href="#ic-target"/></svg>
           </span>
           <div class="step-content">
-            <div class="step-en" id="step4En"><span class="verb">Open</span> Canva ➔ Make a copy!</div>
-            <div class="step-zh" id="step4Zh">開啟上次賀卡 ➔ 建立副本並改名「動態」</div>
+            <div class="step-en" id="step4En"><span class="verb">Wait</span> for teacher broadcast.</div>
+            <div class="step-zh" id="step4Zh">完成簽到後請等待廣播</div>
           </div>
           <span class="today-tag">Today's Prep</span>
         </li>
@@ -1480,8 +1480,8 @@
         document.getElementById('inlineDate').textContent = `(${monthLong} ${day}${ord})`;
       }
 
-      /* === 2. 狀態與預設範本（相容既有 localStorage 鍵名） === */
-      const STORAGE_KEY = 'sljs-warmup-board-v1';
+      /* === 2. 狀態與預設範本 === */
+      const STORAGE_KEY = 'sljs-warmup-board-v2';
       const SCHEME_KEY = 'sljs-warmup-color-scheme';
 
       const ICON_MAP = {
@@ -1539,7 +1539,7 @@
       };
 
       const defaultState = {
-        ...PRESETS.g9Canva,
+        ...PRESETS.checkinOnly,
         defaultMinutes: 3,
         soundEnabled: true,
         showArt: true
