@@ -13,5 +13,5 @@ const card=document.querySelector('#card');const button=document.querySelector('
 let missCount=0;
 function randomCard(){return Math.floor(Math.random()*7)+1}
 function drawResult(){if(missCount>=4||Math.random()<0.35){missCount=0;return 7}missCount++;return Math.floor(Math.random()*6)+1}
-button.addEventListener('click',()=>{button.disabled=true;button.textContent='Drawing…';card.classList.add('spinning');card.setAttribute('aria-live','off');const timer=setInterval(()=>card.textContent=randomCard(),100);setTimeout(()=>{clearInterval(timer);card.textContent=drawResult();card.classList.remove('spinning');card.setAttribute('aria-live','polite');button.disabled=false;button.textContent='Draw Again'},2000)});
+button.addEventListener('click',()=>{button.disabled=true;button.textContent='Drawing…';card.classList.add('spinning');card.setAttribute('aria-live','off');const timer=setInterval(()=>card.textContent=randomCard(),100);setTimeout(()=>{clearInterval(timer);card.textContent=drawResult();card.classList.remove('spinning');card.setAttribute('aria-live','polite');button.disabled=false;button.textContent='Draw Again'},1000)});
 </script></body></html>
