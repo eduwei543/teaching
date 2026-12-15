@@ -1061,6 +1061,86 @@
     .breath-gap-l { left: 2%; width: 14%; }
     .breath-gap-r { right: 2%; width: 14%; }
 
+    /* ==================== Slide 8: 字體與配樂質感指南 ==================== */
+    .season-font-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.7cqi;
+    }
+
+    .season-font-box {
+      background: #f8f5ef;
+      border: 1px solid var(--border);
+      border-radius: 0.65cqi;
+      padding: 0.68cqi 0.85cqi;
+      display: flex;
+      flex-direction: column;
+      gap: 0.18cqi;
+    }
+
+    .season-font-box strong {
+      font-size: 1.06cqi;
+      color: var(--ink);
+    }
+
+    .season-font-name {
+      font-family: var(--font-mono);
+      font-size: 0.96cqi;
+      font-weight: 800;
+      color: var(--track-vid);
+    }
+
+    .season-font-mood {
+      font-size: 0.9cqi;
+      color: var(--muted);
+    }
+
+    .audio-kw-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.48cqi;
+    }
+
+    .audio-kw-btn {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6cqi;
+      padding: 0.5cqi 0.85cqi;
+      border-radius: 0.6cqi;
+      border: 1px solid var(--border);
+      background: #f8f5ef;
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 1cqi;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .audio-kw-btn:hover {
+      border-color: var(--track-aud);
+      background: var(--track-aud-soft);
+    }
+
+    .audio-kw-btn code {
+      font-family: var(--font-mono);
+      font-size: 0.94cqi;
+      font-weight: 800;
+      color: var(--track-aud);
+    }
+
+    .audio-tips {
+      margin: 0;
+      padding-left: 1.35cqi;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35cqi;
+      font-size: 1.02cqi;
+      color: var(--ink);
+      line-height: 1.38;
+    }
+
     /* ==================== Slide 8: 主題選單 6 選 1 ==================== */
     .theme-grid {
       display: grid;
@@ -1428,7 +1508,7 @@
         <div class="chrome-right">
           <span id="section-label">開場定錨</span>
           <span style="opacity: 0.35;">|</span>
-          <span id="slide-counter">01 / 11</span>
+          <span id="slide-counter">01 / 12</span>
         </div>
       </header>
 
@@ -1773,7 +1853,96 @@
         </section>
 
         <!-- =========================================================
-             Slide 08：主題選單頁（6 選 1 防選擇癱瘓 + 複製關鍵字）
+             Slide 08：字體與配樂質感指南（Canva 免費英文字體 + 下軌配樂）
+             ========================================================= -->
+        <section class="slide" data-section="字體與配樂">
+          <div class="kicker">🎨 質感加分秘笈 · TYPOGRAPHY &amp; SOUNDTRACK</div>
+          <h2 class="slide-title">免費英文字體搭配 ＋ 12 秒配樂 3 大心法</h2>
+
+          <div class="polish-grid" style="grid-template-columns: 1fr 1fr;">
+            <!-- 左：免費英文字體 -->
+            <div class="card" style="display:flex; flex-direction:column; gap:0.85cqi; border-top:0.45cqi solid var(--track-el);">
+              <div style="display:flex; align-items:center; justify-content:space-between;">
+                <h3 style="margin:0; font-family:var(--font-head); font-size:1.48cqi;">🔤 四季／通用免費英文字體</h3>
+                <span class="tag tag-el">無 👑 免費</span>
+              </div>
+
+              <div style="background:var(--track-el-soft); color:#5b21b6; padding:0.65cqi 0.9cqi; border-radius:0.65cqi; font-size:1.02cqi; font-weight:700;">
+                ⭐ 最推薦全片統一 1 種：<strong>Cinzel</strong>（電影感）｜<strong>Playfair Display</strong>（雜誌感）｜<strong>Montserrat</strong>（俐落現代）
+              </div>
+
+              <div class="season-font-grid">
+                <div class="season-font-box">
+                  <strong>🌸 Spring 春季</strong>
+                  <span class="season-font-name">Brittany / Dancing Script</span>
+                  <span class="season-font-mood">柔美手寫、花瓣流動感</span>
+                </div>
+                <div class="season-font-box">
+                  <strong>☀️ Summer 夏季</strong>
+                  <span class="season-font-name">Bebas Neue / Anton</span>
+                  <span class="season-font-mood">粗大飽滿、陽光海灘感</span>
+                </div>
+                <div class="season-font-box">
+                  <strong>🍁 Autumn 秋季</strong>
+                  <span class="season-font-name">Playfair Display</span>
+                  <span class="season-font-mood">優雅襯線、復古書卷感</span>
+                </div>
+                <div class="season-font-box">
+                  <strong>❄️ Winter 冬季</strong>
+                  <span class="season-font-name">Cinzel / Montserrat Light</span>
+                  <span class="season-font-mood">纖細清冷、雪景電影感</span>
+                </div>
+              </div>
+
+              <div style="margin-top:auto; background:#0f172a; color:#f8fafc; padding:0.7cqi 0.95cqi; border-radius:0.65cqi; font-size:0.98cqi; font-weight:700;">
+                💡 秒變高級 2 招：全大寫＋<strong>字母間距拉到 150～250</strong>，再加<strong>陰影／光暈 (Lift)</strong> 防吃字！
+              </div>
+            </div>
+
+            <!-- 右：下軌配樂搜尋與心法 -->
+            <div class="card" style="display:flex; flex-direction:column; gap:0.8cqi; border-top:0.45cqi solid var(--track-aud);">
+              <div style="display:flex; align-items:center; justify-content:space-between;">
+                <h3 style="margin:0; font-family:var(--font-head); font-size:1.48cqi;">🎵 配樂搜尋關鍵字（點擊複製）</h3>
+                <span class="tag tag-aud">下軌 · 音訊</span>
+              </div>
+
+              <div class="audio-kw-list">
+                <button type="button" class="audio-kw-btn" onclick="copyAudioKw(this, 'soft piano')">
+                  <span><strong>🌸 四季明信片</strong>（溫柔治癒）</span>
+                  <code>soft piano / lofi chill</code>
+                </button>
+                <button type="button" class="audio-kw-btn" onclick="copyAudioKw(this, 'christmas cozy')">
+                  <span><strong>🎄 聖誕／跨年</strong>（溫暖過節）</span>
+                  <code>christmas cozy / festive</code>
+                </button>
+                <button type="button" class="audio-kw-btn" onclick="copyAudioKw(this, 'cinematic')">
+                  <span><strong>🌅 24 小時光影</strong>（電影預告）</span>
+                  <code>cinematic / ambient</code>
+                </button>
+                <button type="button" class="audio-kw-btn" onclick="copyAudioKw(this, 'upbeat vlog')">
+                  <span><strong>🍜 宵夜 ／ ✈️ 旅遊</strong>（輕快節奏）</span>
+                  <code>upbeat vlog / chill beat</code>
+                </button>
+                <button type="button" class="audio-kw-btn" onclick="copyAudioKw(this, 'energetic beat')">
+                  <span><strong>⚡ 熱血運動</strong>（重拍好踩點）</span>
+                  <code>energetic beat</code>
+                </button>
+              </div>
+
+              <div style="margin-top:auto; background:var(--track-aud-soft); border-radius:0.7cqi; padding:0.75cqi 0.95cqi;">
+                <div style="font-weight:800; font-size:1.04cqi; color:#115e59; margin-bottom:0.35cqi;">🎧 12 秒短片配樂 3 大心法（無耳機可下節課再加）</div>
+                <ol class="audio-tips">
+                  <li><strong>挑純音樂</strong>：避開人聲唱歌，才不會跟字卡搶戲。</li>
+                  <li><strong>抓中段高潮</strong>：剪掉平淡前奏，拉波形大的段落到開頭。</li>
+                  <li><strong>片尾必淡出</strong>：點音訊效果 ➔ <strong>淡出 1.5～2 秒</strong>不急煞！</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             Slide 09：主題選單頁（6 選 1 防選擇癱瘓 + 複製關鍵字）
              ========================================================= -->
         <section class="slide" data-section="選題靈感">
           <div class="kicker">🎯 1 分鐘定案不迷航 · PICK YOUR THEME</div>
@@ -1968,7 +2137,7 @@
   <!-- 原生 <dialog> 投影片總覽（支援 ESC 與點擊背景關閉） -->
   <dialog class="overview-dialog" id="overview-dialog" aria-labelledby="overview-title">
     <div class="overview-head">
-      <h2 id="overview-title" style="margin:0; font-family:var(--font-head); font-size:1.35rem;">投影片總覽（11 頁）</h2>
+      <h2 id="overview-title" style="margin:0; font-family:var(--font-head); font-size:1.35rem;">投影片總覽（12 頁）</h2>
       <button type="button" class="btn ghost" onclick="closeOverview()">關閉 (ESC)</button>
     </div>
     <div class="overview-grid" id="overview-grid"></div>
@@ -2188,6 +2357,18 @@
       document.getElementById('td-beats').textContent = card.dataset.beats;
       activeThemeKw = card.dataset.kw;
       document.getElementById('btn-copy-kw').textContent = '📋 複製英文搜尋字';
+    }
+
+    function copyAudioKw(btn, kw) {
+      const codeEl = btn.querySelector('code');
+      const orig = codeEl.dataset.orig || codeEl.textContent;
+      codeEl.dataset.orig = orig;
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(kw).then(() => {
+          codeEl.textContent = `✅ 已複製 "${kw}"`;
+          setTimeout(() => { codeEl.textContent = orig; }, 1600);
+        });
+      }
     }
 
     function copyThemeKeywords() {
