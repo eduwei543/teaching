@@ -1649,7 +1649,7 @@
               </button>
               <button type="button" class="layer-btn" onclick="focusHotspot('vid', this)">
                 <span class="layer-btn-title"><span class="tag tag-vid">中軌</span> 主影片軌（故事主線）</span>
-                <span class="layer-btn-desc">4 段主影片由左到右排排站；最右邊按 <strong>+</strong> 新增下一段。</span>
+                <span class="layer-btn-desc">4 段主影片由左到右排排站；點選影片依<strong>白色播放頭</strong>自動排入。</span>
               </button>
               <button type="button" class="layer-btn" onclick="focusHotspot('aud', this)">
                 <span class="layer-btn-title"><span class="tag tag-aud">下軌</span> 新增音訊（配樂／音效）</span>
@@ -1668,49 +1668,103 @@
         </section>
 
         <!-- =========================================================
-             Slide 04：步驟流程頁（開版 + 先開 4 頁再鋪主片）
+             Slide 04：主題選單頁（6 選 1 防選擇癱瘓 + 複製關鍵字）
              ========================================================= -->
-        <section class="slide" data-section="實作起手式">
-          <div class="kicker">📐 STEP 1 – 2 · PROJECT SETUP</div>
-          <h2 class="slide-title">開好 16:9 畫布：先建 4 個空位，再鋪主影片</h2>
+        <section class="slide" data-section="選題靈感">
+          <div class="kicker">🎯 1 分鐘定案不迷航 · PICK YOUR THEME</div>
+          <h2 class="slide-title">12 秒微短片主題 6 選 1（點卡片看分鏡與搜尋字）</h2>
 
-          <div class="step-flow">
-            <div class="card step-card" style="border-top-color: var(--track-vid);">
-              <div class="step-num">1</div>
-              <h3>開橫式 16:9 影片</h3>
-              <p>回 Canva 首頁點選 <strong>橫式影片 (1920 × 1080)</strong>，進入新版深色時間軸介面。</p>
-              <div class="step-visual">🖥️ 橫式影片 (1920 × 1080)</div>
-            </div>
+          <div class="theme-grid" id="theme-grid">
+            <button type="button" class="theme-card selected" data-title="🎄 聖誕／跨年 12 秒微賀卡" data-beats="街頭燈飾 ➔ 聖誕樹／下雪 ➔ 熱可可舉杯 ➔ 煙火綻放（字卡：Hello 2027）" data-kw="christmas lights, christmas tree, hot chocolate, fireworks" onclick="selectTheme(this)">
+              <div class="theme-card-head"><span>🎄 聖誕／跨年賀卡</span><span class="tag tag-accent">應景首選</span></div>
+              <div class="theme-beats">燈飾 ➔ 聖誕樹 ➔ 熱可可 ➔ 煙火</div>
+              <div class="theme-kw">christmas / fireworks</div>
+            </button>
 
-            <div class="card step-card" style="border-top-color: var(--accent);">
-              <div class="step-num" style="background: var(--accent);">2</div>
-              <h3>先按 4 次「+」</h3>
-              <p>在中軌最右側先按 <strong>4 次 <kbd>+</kbd></strong>，一口氣開好 <strong>4 個空白</strong>（避免全部疊在同一頁）。</p>
-              <div class="step-visual">[ 頁 1 ] [ 頁 2 ] [ 頁 3 ] [ 頁 4 ]</div>
-            </div>
+            <button type="button" class="theme-card" data-title="🌸 春夏秋冬明信片" data-beats="春季櫻花 ➔ 夏日海浪 ➔ 秋天楓葉 ➔ 冬季白雪（字卡：Spring / Summer / Autumn / Winter）" data-kw="spring flower, summer ocean, autumn leaves, winter snow" onclick="selectTheme(this)">
+              <div class="theme-card-head"><span>🌸 四季明信片</span><span class="tag tag-vid">經典入門</span></div>
+              <div class="theme-beats">櫻花 ➔ 海浪 ➔ 楓葉 ➔ 白雪</div>
+              <div class="theme-kw">spring / ocean / autumn / snow</div>
+            </button>
 
-            <div class="card step-card" style="border-top-color: var(--track-el);">
-              <div class="step-num" style="background: var(--track-el);">3</div>
-              <h3>搜素材鋪進中軌</h3>
-              <p>從左側「元素 ➔ 影片」挑選 4 段素材，分別放進第 1～4 頁的<strong>中軌主線</strong>。</p>
-              <div class="step-visual">🎬 確認 4 段都在中軌排排站</div>
-            </div>
+            <button type="button" class="theme-card" data-title="🌅 24 小時光影流逝" data-beats="日出晨光 (06:00) ➔ 正午城市 (12:00) ➔ 黃昏夕陽 (18:00) ➔ 星空夜景 (00:00)" data-kw="sunrise, city timelapse, sunset, night sky" onclick="selectTheme(this)">
+              <div class="theme-card-head"><span>🌅 24 小時光影</span><span class="tag tag-el">文青大片</span></div>
+              <div class="theme-beats">06:00 ➔ 12:00 ➔ 18:00 ➔ 00:00</div>
+              <div class="theme-kw">sunrise / city / sunset / night</div>
+            </button>
 
-            <div class="card step-card" style="border-top-color: var(--track-aud);">
-              <div class="step-num" style="background: var(--track-aud);">4</div>
-              <h3>鋪滿畫面＋關雜音</h3>
-              <p>影片沒滿版時：<strong>右鍵 ➔ 將影片設為背景</strong>。有環境雜音就點上方 <strong>🔊 靜音</strong>。</p>
-              <div class="step-visual">🖼️ 滿版無黑邊 · 🔇 先靜音</div>
-            </div>
+            <button type="button" class="theme-card" data-title="🍜 深夜宵夜特輯" data-beats="備料切菜 ➔ 大火翻炒 ➔ 主餐拉絲特寫 ➔ 甜點收尾（專練抓最誘人 2 秒！）" data-kw="cooking, ramen, burger, dessert" onclick="selectTheme(this)">
+              <div class="theme-card-head"><span>🍜 深夜宵夜特輯</span><span class="tag tag-green">療癒高分</span></div>
+              <div class="theme-beats">備料 ➔ 翻炒 ➔ 主餐特寫 ➔ 甜點</div>
+              <div class="theme-kw">cooking / ramen / burger / dessert</div>
+            </button>
+
+            <button type="button" class="theme-card" data-title="✈️ 12 秒環遊世界" data-beats="飛機窗外起飛 (Boarding) ➔ 東京街頭 (Tokyo) ➔ 海島沙灘 (Bali) ➔ 極光星空 (Iceland)" data-kw="airplane window, tokyo street, beach, aurora" onclick="selectTheme(this)">
+              <div class="theme-card-head"><span>✈️ 12 秒環遊世界</span><span class="tag tag-vid">旅遊短片</span></div>
+              <div class="theme-beats">起飛 ➔ 東京 ➔ 海島 ➔ 極光</div>
+              <div class="theme-kw">airplane / tokyo / beach / aurora</div>
+            </button>
+
+            <button type="button" class="theme-card" data-title="⚡ 熱血高光 ／ 🐾 萌寵劇場" data-beats="運動組：熱身➔衝刺➔起跳(0.5x慢動作)➔進球｜萌寵組：打哈欠➔狂奔➔狂吃➔睡死(加吐槽字卡)" data-kw="basketball, running, skateboard, soccer goal / cat yawn, dog running, sleeping cat" onclick="selectTheme(this)">
+              <div class="theme-card-head"><span>⚡ 運動 ／ 🐾 萌寵</span><span class="tag tag-aud">創意自由</span></div>
+              <div class="theme-beats">動作變速高光 ／ 迷因內心 OS</div>
+              <div class="theme-kw">basketball / skateboard / cat / dog</div>
+            </button>
           </div>
 
-          <div class="takeaway-banner" style="margin-top: 1.3cqi;">
-            <span>🚨 黃金防呆口訣：<strong>「一頁放一段，主片排中軌！」</strong>（檢查時間軸：4 段應該橫向並排，不是上下疊在一起）</span>
+          <div class="theme-detail-bar">
+            <div style="min-width:0;">
+              <div id="td-title" style="font-weight:800; font-size:1.22cqi; color:#38bdf8;">🎄 聖誕／跨年 12 秒微賀卡</div>
+              <div id="td-beats" style="font-size:1.04cqi; color:#e2e8f0; margin-top:0.2cqi;">街頭燈飾 ➔ 聖誕樹／下雪 ➔ 熱可可舉杯 ➔ 煙火綻放（字卡：Hello 2027）</div>
+            </div>
+            <button type="button" class="btn accent" id="btn-copy-kw" onclick="copyThemeKeywords()" style="flex-shrink:0;">📋 複製英文搜尋字</button>
           </div>
         </section>
 
         <!-- =========================================================
-             Slide 05：概念比較頁 ★（剪裁雙刀流 + 互動剪輯模擬器）
+             Slide 05：步驟流程頁（開空白畫布 + 禁點範本 + 元素鋪中軌 + Ctrl 滾輪）
+             ========================================================= -->
+        <section class="slide" data-section="實作起手式">
+          <div class="kicker">📐 STEP 1 – 4 · PROJECT SETUP (VIDEO 2.0)</div>
+          <h2 class="slide-title">開好 16:9 畫布：禁點範本，直入元素鋪中軌</h2>
+
+          <div class="step-flow">
+            <div class="card step-card" style="border-top-color: var(--track-vid);">
+              <div class="step-num">1</div>
+              <h3>開空白 16:9 影片</h3>
+              <p>回 Canva 首頁點選 <strong>橫式影片 (1920 × 1080)</strong>，進入新版空白時間軸（<strong>免預先按 4 次 <kbd>+</kbd></strong>）。</p>
+              <div class="step-visual">🖥️ 橫式影片 (1920 × 1080)</div>
+            </div>
+
+            <div class="card step-card" style="border: 2px solid var(--red); border-top: 0.45cqi solid var(--red); background: #fff7f7;">
+              <div class="step-num" style="background: var(--red);">2</div>
+              <h3 style="color: #b91c1c;">🚫 禁點「設計／範本」</h3>
+              <p style="color: #7f1d1d;">絕對不要點左側「設計／範本」（會塞滿多層複雜軌道）！新版點選素材即依<strong>白色播放頭</strong>自動排入中軌。</p>
+              <div class="step-visual" style="background: var(--red-soft); color: #991b1b;">🚫 禁點範本 · 免按 4 次 +</div>
+            </div>
+
+            <div class="card step-card" style="border-top-color: var(--track-el);">
+              <div class="step-num" style="background: var(--track-el);">3</div>
+              <h3>直入「元素 ➔ 影片」</h3>
+              <p>從左側<strong>「元素 ➔ 影片」</strong>搜關鍵字挑 4 段鋪進中軌；未滿版<strong>右鍵設為背景</strong>，有雜音點 <strong>🔊 靜音</strong>。</p>
+              <div class="step-visual">🎬 元素找 4 段 · 🔇 先靜音</div>
+            </div>
+
+            <div class="card step-card" style="border-top-color: var(--track-aud);">
+              <div class="step-num" style="background: var(--track-aud);">4</div>
+              <h3>時間軸太擠？放大！</h3>
+              <p>片段或字卡太窄不好拉時，將<strong>游標停在下方時間軸</strong>，按住 <kbd>Ctrl</kbd> ＋ <strong>滑鼠滾輪</strong>自由縮放！</p>
+              <div class="step-visual">🖱️ 游標停時間軸 ＋ Ctrl ＋ 滾輪</div>
+            </div>
+          </div>
+
+          <div class="takeaway-banner" style="margin-top: 1.3cqi;">
+            <span>🚨 黃金防呆口訣：<strong>「🚫 禁點設計／範本 ➔ 元素找 4 段排中軌 ➔ 太擠用 Ctrl ＋ 滾輪放大！」</strong></span>
+          </div>
+        </section>
+
+        <!-- =========================================================
+             Slide 06：概念比較頁 ★（剪裁雙刀流 + 互動剪輯模擬器）
              ========================================================= -->
         <section class="slide" data-section="剪裁雙刀流 ★">
           <div class="kicker">✂️ 剪輯 80% 的核心動作 · TRIM vs. SPLIT</div>
@@ -1727,7 +1781,7 @@
             <tbody>
               <tr>
                 <td>怎麼操作</td>
-                <td>直接按住片段<strong>左／右紫框邊緣</strong>往內拉（或點上方 ✂ 秒數）</td>
+                <td>直接按住片段<strong>左／右紫框邊緣</strong>往內拉（太窄不好拉？游標停時間軸按 <kbd>Ctrl</kbd>＋滾輪放大！）</td>
                 <td>把<strong>白色播放頭</strong>移到切點 ➔ 按 <kbd>S</kbd>（或上方分割鈕）➔ 刪掉不要那段</td>
               </tr>
               <tr>
@@ -1767,7 +1821,7 @@
         </section>
 
         <!-- =========================================================
-             Slide 06：迷思澄清頁 ★（3 大地雷互動翻牌）
+             Slide 07：迷思澄清頁 ★（3 大地雷互動翻牌）
              ========================================================= -->
         <section class="slide" data-section="避雷指南 ★">
           <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:1.2cqi;">
@@ -1786,9 +1840,9 @@
             </button>
 
             <button type="button" class="trap-card" onclick="toggleTrap(this)">
-              <div class="trap-wrong">❌ 地雷 2<br>直接把新影片點進畫布</div>
-              <p class="trap-symptom">第二段影片沒排在後面，反而疊在第一段上面，變成兩支影片同時播放的「畫中畫」！</p>
-              <div class="trap-fix" data-hidden="👆 點卡片看正解" data-answer="✅ 正解：看下方時間軸！若跑進「上軌（新增元素）」就刪掉，先按中軌最右邊 + 再放主影片。">👆 點卡片看正解</div>
+              <div class="trap-wrong">❌ 地雷 2<br>誤點「設計／範本」或疊進上軌</div>
+              <p class="trap-symptom">點了左側「設計」範本瞬間塞滿十幾個軌道，或新影片疊在第一段上面變「畫中畫」！</p>
+              <div class="trap-fix" data-hidden="👆 點卡片看正解" data-answer="✅ 正解：🚫 禁點「設計／範本」，直入「元素 ➔ 影片」！若跑進上軌就按 Delete 刪掉，將白色播放頭移到片尾再點影片即排入中軌。">👆 點卡片看正解</div>
             </button>
 
             <button type="button" class="trap-card" onclick="toggleTrap(this)">
@@ -1800,7 +1854,7 @@
         </section>
 
         <!-- =========================================================
-             Slide 07：包裝技巧頁（轉場減法 + 上軌字卡呼吸感）
+             Slide 08：包裝技巧頁（轉場減法 + 上軌字卡呼吸感）
              ========================================================= -->
         <section class="slide" data-section="質感升級">
           <div class="kicker">✨ 讓作品像大片不是簡報 · POLISH LIKE A PRO</div>
@@ -1828,7 +1882,7 @@
                 <h3 style="margin:0; font-family:var(--font-head); font-size:1.55cqi;">招式二：字卡「留白呼吸感」</h3>
                 <span class="tag tag-el">上軌操作</span>
               </div>
-              <p class="subtitle" style="font-size:1.1cqi;">新增文字後，看<strong>上軌（新增元素）</strong>的紫色文字條，左右拉短一點，不要從頭黏到尾：</p>
+              <p class="subtitle" style="font-size:1.1cqi;">新增文字後，看<strong>上軌（新增元素）</strong>的紫色文字條，左右拉短一點，不要從頭黏到尾（太窄就用 <kbd>Ctrl</kbd>＋滾輪放大時間軸）：</p>
 
               <div class="breath-diagram" aria-label="字卡進退場時間差示意圖">
                 <div class="breath-row">
@@ -1853,7 +1907,7 @@
         </section>
 
         <!-- =========================================================
-             Slide 08：字體與配樂質感指南（Canva 免費英文字體 + 下軌配樂）
+             Slide 09：字體與配樂質感指南（Canva 免費英文字體 + 下軌配樂）
              ========================================================= -->
         <section class="slide" data-section="字體與配樂">
           <div class="kicker">🎨 質感加分秘笈 · TYPOGRAPHY &amp; SOUNDTRACK</div>
@@ -1942,61 +1996,7 @@
         </section>
 
         <!-- =========================================================
-             Slide 09：主題選單頁（6 選 1 防選擇癱瘓 + 複製關鍵字）
-             ========================================================= -->
-        <section class="slide" data-section="選題靈感">
-          <div class="kicker">🎯 1 分鐘定案不迷航 · PICK YOUR THEME</div>
-          <h2 class="slide-title">12 秒微短片主題 6 選 1（點卡片看分鏡與搜尋字）</h2>
-
-          <div class="theme-grid" id="theme-grid">
-            <button type="button" class="theme-card selected" data-title="🎄 聖誕／跨年 12 秒微賀卡" data-beats="街頭燈飾 ➔ 聖誕樹／下雪 ➔ 熱可可舉杯 ➔ 煙火綻放（字卡：Hello 2027）" data-kw="christmas lights, christmas tree, hot chocolate, fireworks" onclick="selectTheme(this)">
-              <div class="theme-card-head"><span>🎄 聖誕／跨年賀卡</span><span class="tag tag-accent">應景首選</span></div>
-              <div class="theme-beats">燈飾 ➔ 聖誕樹 ➔ 熱可可 ➔ 煙火</div>
-              <div class="theme-kw">christmas / fireworks</div>
-            </button>
-
-            <button type="button" class="theme-card" data-title="🌸 春夏秋冬明信片" data-beats="春季櫻花 ➔ 夏日海浪 ➔ 秋天楓葉 ➔ 冬季白雪（字卡：Spring / Summer / Autumn / Winter）" data-kw="spring flower, summer ocean, autumn leaves, winter snow" onclick="selectTheme(this)">
-              <div class="theme-card-head"><span>🌸 四季明信片</span><span class="tag tag-vid">經典入門</span></div>
-              <div class="theme-beats">櫻花 ➔ 海浪 ➔ 楓葉 ➔ 白雪</div>
-              <div class="theme-kw">spring / ocean / autumn / snow</div>
-            </button>
-
-            <button type="button" class="theme-card" data-title="🌅 24 小時光影流逝" data-beats="日出晨光 (06:00) ➔ 正午城市 (12:00) ➔ 黃昏夕陽 (18:00) ➔ 星空夜景 (00:00)" data-kw="sunrise, city timelapse, sunset, night sky" onclick="selectTheme(this)">
-              <div class="theme-card-head"><span>🌅 24 小時光影</span><span class="tag tag-el">文青大片</span></div>
-              <div class="theme-beats">06:00 ➔ 12:00 ➔ 18:00 ➔ 00:00</div>
-              <div class="theme-kw">sunrise / city / sunset / night</div>
-            </button>
-
-            <button type="button" class="theme-card" data-title="🍜 深夜宵夜特輯" data-beats="備料切菜 ➔ 大火翻炒 ➔ 主餐拉絲特寫 ➔ 甜點收尾（專練抓最誘人 2 秒！）" data-kw="cooking, ramen, burger, dessert" onclick="selectTheme(this)">
-              <div class="theme-card-head"><span>🍜 深夜宵夜特輯</span><span class="tag tag-green">療癒高分</span></div>
-              <div class="theme-beats">備料 ➔ 翻炒 ➔ 主餐特寫 ➔ 甜點</div>
-              <div class="theme-kw">cooking / ramen / burger / dessert</div>
-            </button>
-
-            <button type="button" class="theme-card" data-title="✈️ 12 秒環遊世界" data-beats="飛機窗外起飛 (Boarding) ➔ 東京街頭 (Tokyo) ➔ 海島沙灘 (Bali) ➔ 極光星空 (Iceland)" data-kw="airplane window, tokyo street, beach, aurora" onclick="selectTheme(this)">
-              <div class="theme-card-head"><span>✈️ 12 秒環遊世界</span><span class="tag tag-vid">旅遊短片</span></div>
-              <div class="theme-beats">起飛 ➔ 東京 ➔ 海島 ➔ 極光</div>
-              <div class="theme-kw">airplane / tokyo / beach / aurora</div>
-            </button>
-
-            <button type="button" class="theme-card" data-title="⚡ 熱血高光 ／ 🐾 萌寵劇場" data-beats="運動組：熱身➔衝刺➔起跳(0.5x慢動作)➔進球｜萌寵組：打哈欠➔狂奔➔狂吃➔睡死(加吐槽字卡)" data-kw="basketball, running, skateboard, soccer goal / cat yawn, dog running, sleeping cat" onclick="selectTheme(this)">
-              <div class="theme-card-head"><span>⚡ 運動 ／ 🐾 萌寵</span><span class="tag tag-aud">創意自由</span></div>
-              <div class="theme-beats">動作變速高光 ／ 迷因內心 OS</div>
-              <div class="theme-kw">basketball / skateboard / cat / dog</div>
-            </button>
-          </div>
-
-          <div class="theme-detail-bar">
-            <div style="min-width:0;">
-              <div id="td-title" style="font-weight:800; font-size:1.22cqi; color:#38bdf8;">🎄 聖誕／跨年 12 秒微賀卡</div>
-              <div id="td-beats" style="font-size:1.04cqi; color:#e2e8f0; margin-top:0.2cqi;">街頭燈飾 ➔ 聖誕樹／下雪 ➔ 熱可可舉杯 ➔ 煙火綻放（字卡：Hello 2027）</div>
-            </div>
-            <button type="button" class="btn accent" id="btn-copy-kw" onclick="copyThemeKeywords()" style="flex-shrink:0;">📋 複製英文搜尋字</button>
-          </div>
-        </section>
-
-        <!-- =========================================================
-             Slide 09：差異化行動頁 ★（基礎任務 vs 高手進階挑戰 + 內建計時器）
+             Slide 10：差異化行動頁 ★（基礎任務 vs 高手進階挑戰 + 內建計時器）
              ========================================================= -->
         <section class="slide" data-section="實作挑戰 ★">
           <div class="kicker">🚀 HANDS-ON MISSION · DIFFERENTIATED CHALLENGE</div>
@@ -2048,7 +2048,7 @@
         </section>
 
         <!-- =========================================================
-             Slide 10：匯出防呆檢核頁（防 ZIP 紅線）
+             Slide 11：匯出防呆檢核頁（防 ZIP 紅線）
              ========================================================= -->
         <section class="slide" data-section="匯出防呆">
           <div class="kicker">📦 EXPORT CHECKLIST · 交件前最後 30 秒</div>
@@ -2094,7 +2094,7 @@
         </section>
 
         <!-- =========================================================
-             Slide 11：總結帶走頁（深色）
+             Slide 12：總結帶走頁（深色）
              ========================================================= -->
         <section class="slide dark" data-section="課末總結">
           <div class="closing-wrap">
@@ -2271,7 +2271,7 @@
     }
 
     /* =========================================================================
-       Slide 05：剪裁雙刀流互動模擬台
+       Slide 06：剪裁雙刀流互動模擬台
        ========================================================================= */
     const segA = document.getElementById('seg-a');
     const segB = document.getElementById('seg-b');
@@ -2329,7 +2329,7 @@
     }
 
     /* =========================================================================
-       Slide 06：3 大地雷互動翻牌
+       Slide 07：3 大地雷互動翻牌
        ========================================================================= */
     function toggleTrap(card) {
       const solved = card.classList.toggle('solved');
@@ -2346,7 +2346,7 @@
     }
 
     /* =========================================================================
-       Slide 08：6 選 1 主題選單與關鍵字複製
+       Slide 04 / 09：6 選 1 主題選單與配樂關鍵字複製
        ========================================================================= */
     let activeThemeKw = 'christmas lights, christmas tree, hot chocolate, fireworks';
 
@@ -2384,7 +2384,7 @@
     }
 
     /* =========================================================================
-       Slide 09：課堂實作倒數計時器
+       Slide 10：課堂實作倒數計時器
        ========================================================================= */
     let timerSeconds = 15 * 60;
     let timerBase = 15 * 60;
@@ -2438,7 +2438,7 @@
     }
 
     /* =========================================================================
-       Slide 10：匯出防呆檢核勾選
+       Slide 11：匯出防呆檢核勾選
        ========================================================================= */
     function toggleCheck(row) {
       row.classList.toggle('checked');
